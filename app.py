@@ -18,6 +18,9 @@ PAGINAS_PRINCIPAIS = ('index.html', 'gestores.html')
 tentativas_por_chave = {}
 
 app = Flask(__name__)
+with app.app_context():
+    from auth import init_db
+    init_db()
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 _cookie_secure_padrao = '1' if (os.environ.get('RENDER') or os.environ.get('RENDER_EXTERNAL_URL')) else '0'
 app.config.update(

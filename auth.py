@@ -53,3 +53,17 @@ def list_users():
     users = conn.execute('SELECT login, email, created_at FROM users').fetchall()
     conn.close()
     return users
+def init_db():
+    
+    conn = get_db_connection()
+    # Cria a tabela caso ela não exista no Render
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            login TEXT PRIMARY KEY,
+            hash TEXT NOT NULL,
+            email TEXT,
+            created_at TIMESTAMP
+        )
+    ''')
+    conn.commit()
+    conn.close()
